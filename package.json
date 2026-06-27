@@ -1,7 +1,7 @@
 {
 	"name": "@polumeyv/utilities",
 	"version": "0.1.0",
-	"description": "Zero-dependency TypeScript utilities — type predicates and pure display formatters, shared across every package.",
+	"description": "Pure TypeScript utilities shared across every package — type predicates, display formatters, and Effect Schema primitives.",
 	"private": true,
 	"type": "module",
 	"sideEffects": false,
@@ -12,6 +12,14 @@
 		".": {
 			"types": "./src/index.ts",
 			"default": "./src/index.ts"
+		},
+		"./schema-primitives": {
+			"types": "./src/schema-primitives.ts",
+			"default": "./src/schema-primitives.ts"
 		}
+	},
+	"dependencies": {
+		"effect": "catalog:infra",
+		"@internationalized/date": "catalog:ui"
 	}
 }

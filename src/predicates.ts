@@ -12,8 +12,6 @@ export const isBoolean = (v: unknown): v is boolean => typeof v === 'boolean';
 
 export const isFunction = (v: unknown): v is (...args: never[]) => unknown => typeof v === 'function';
 
-export const isArray = Array.isArray as (v: unknown) => v is unknown[];
-
 /** A non-null, non-array plain object. */
 export const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
