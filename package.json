@@ -1,0 +1,17 @@
+{
+	"name": "@polumeyv/utilities",
+	"version": "0.1.0",
+	"description": "Zero-dependency TypeScript utilities — type predicates and pure display formatters, shared across every package.",
+	"private": true,
+	"type": "module",
+	"sideEffects": false,
+	"scripts": {
+		"check": "tsc --noEmit"
+	},
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"default": "./src/index.ts"
+		}
+	}
+}
