@@ -64,16 +64,7 @@ export const Slug = S.String.pipe(S.check(S.isPattern(/^[a-z0-9][a-z0-9-]{0,62}[
 
 export const Domain = S.String.pipe(S.check(S.isPattern(/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/)));
 
-/** Calendar date, `YYYY-MM-DD`. Branded: construct via the schema (`DateString.make`) or the
- *  `@polumeyv/lib/public` date helpers, never from a raw string. */
-export const DateString = S.String.pipe(
-	S.check(S.isPattern(/^\d{4}-\d{2}-\d{2}$/, { message: 'Invalid date (expected YYYY-MM-DD)' })),
-	S.brand('DateString'),
-);
-export type DateString = typeof DateString.Type;
-
-/** Calendar month, `YYYY-MM`. */
-export const MonthString = S.String.pipe(S.check(S.isPattern(/^\d{4}-\d{2}$/, { message: 'Invalid month (expected YYYY-MM)' })));
+export { DateString, MonthString, DateTimeString } from './date/schemas';
 
 /** Wall-clock time, `HH:MM` (24-hour). Shares the `TimeString` brand with {@link TimeRangeS}'s looser
  *  `HH:MM(:SS)` form — both mean "validated wall-clock time"; this strict form is for user input. */
@@ -82,11 +73,6 @@ export const TimeString = S.String.pipe(
 	S.brand('TimeString'),
 );
 export type TimeString = typeof TimeString.Type;
-
-/** ISO 8601 wall-clock date-time without zone, `YYYY-MM-DDTHH:MM`. */
-export const DateTimeString = S.String.pipe(
-	S.check(S.isPattern(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, { message: 'Invalid date-time (expected YYYY-MM-DDTHH:MM)' })),
-);
 
 /**
  * The booking grid: the smallest unit of time the whole booking domain speaks. Every duration (service length,
