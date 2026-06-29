@@ -17,6 +17,10 @@
 			"types": "./src/date/index.ts",
 			"default": "./src/date/index.ts"
 		},
+		"./dom": {
+			"types": "./src/dom.ts",
+			"default": "./src/dom.ts"
+		},
 		"./schema-primitives": {
 			"types": "./src/schema-primitives.ts",
 			"default": "./src/schema-primitives.ts"

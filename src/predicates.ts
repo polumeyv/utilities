@@ -19,3 +19,12 @@ export const isObject = (v: unknown): v is Record<string, unknown> => typeof v =
 export const isDefined = <T>(v: T | null | undefined): v is T => v != null;
 
 export const isNullish = (v: unknown): v is null | undefined => v == null;
+
+/** Strictly `null` (excludes `undefined`). */
+export const isNull = (v: unknown): v is null => v === null;
+
+/** Narrows away `null` only, keeping `undefined`. */
+export const isNotNull = <T>(v: T | null): v is T => v !== null;
+
+/** A string that parses to a finite number (e.g. validating numeric form input). */
+export const isNumberString = (v: string): boolean => !Number.isNaN(Number(v)) && !Number.isNaN(Number.parseFloat(v));
