@@ -1,5 +1,5 @@
 export * from './predicates';
-export * from './getters';
+export * from './noop';
 export * from './money';
 export * from './phone';
 export * from './time';

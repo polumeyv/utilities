@@ -21,6 +21,25 @@
 			"types": "./src/dom.ts",
 			"default": "./src/dom.ts"
 		},
+		"./env": {
+			"types": "./src/env/index.ts",
+			"default": "./src/env/index.ts"
+		},
+		"./env/browser": {
+			"browser": "./src/env/true.ts",
+			"development": "./src/env/false.ts",
+			"production": "./src/env/false.ts",
+			"default": "./src/env/browser-fallback.ts"
+		},
+		"./env/development": {
+			"development": "./src/env/true.ts",
+			"production": "./src/env/false.ts",
+			"default": "./src/env/dev-fallback.ts"
+		},
+		"./env/node": {
+			"node": "./src/env/true.ts",
+			"default": "./src/env/node-fallback.ts"
+		},
 		"./schema-primitives": {
 			"types": "./src/schema-primitives.ts",
 			"default": "./src/schema-primitives.ts"

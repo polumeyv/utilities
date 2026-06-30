@@ -3,12 +3,14 @@
  * runtimes, so importing this module server-side is safe (the consts report `false`; the guards never run).
  */
 
+import { BROWSER } from '@polumeyv/utilities/env';
+
 // The pure value guards that came from ui's is.ts, re-exported so consumers get every is-predicate from one place.
 export { isNumberString, isNull, isNotNull } from './predicates.js';
 
 export type FocusableTarget = HTMLElement | { focus: () => void };
 
-export const isBrowser = typeof document !== 'undefined';
+export const isBrowser = BROWSER;
 
 export const isIOS =
 	isBrowser &&
