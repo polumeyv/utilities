@@ -10,10 +10,8 @@ export { isNumberString, isNull, isNotNull } from './predicates.js';
 
 export type FocusableTarget = HTMLElement | { focus: () => void };
 
-export const isBrowser = BROWSER;
-
 export const isIOS =
-	isBrowser &&
+	BROWSER &&
 	!!window?.navigator?.userAgent &&
 	(/iP(ad|hone|od)/.test(window.navigator.userAgent) ||
 		// iPad Pro Gen3 reports as Macintosh, so fall back to touch-point sniffing.
