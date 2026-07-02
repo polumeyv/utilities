@@ -20,7 +20,8 @@ const bookingDateTimeFormatter = (tz: string) =>
 export const formatDateDisplay = (
 	date: string,
 	options: Intl.DateTimeFormatOptions = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' },
-) => new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
+	locale = 'en-US',
+) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 
 export const formatBookingDateTime = (date: Date, tz: string) => bookingDateTimeFormatter(tz).format(date);
 

@@ -6,10 +6,3 @@ export const DateString = S.String.pipe(
 	S.brand('DateString'),
 );
 export type DateString = typeof DateString.Type;
-
-export const MonthString = S.String.pipe(S.check(S.isPattern(/^\d{4}-\d{2}$/, { message: 'Invalid month (expected YYYY-MM)' })));
-
-/** Wall-clock date-time, no zone. */
-export const DateTimeString = S.String.pipe(
-	S.check(S.isPattern(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, { message: 'Invalid date-time (expected YYYY-MM-DDTHH:MM)' })),
-);

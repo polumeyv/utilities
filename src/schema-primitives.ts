@@ -64,7 +64,7 @@ export const Slug = S.String.pipe(S.check(S.isPattern(/^[a-z0-9][a-z0-9-]{0,62}[
 
 export const Domain = S.String.pipe(S.check(S.isPattern(/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/)));
 
-export { DateString, MonthString, DateTimeString } from './date/schemas';
+export { DateString } from './date/schemas';
 
 /** Wall-clock time, `HH:MM` (24-hour). Shares the `TimeString` brand with {@link TimeRangeS}'s looser
  *  `HH:MM(:SS)` form — both mean "validated wall-clock time"; this strict form is for user input. */
