@@ -6,7 +6,8 @@
 	"type": "module",
 	"sideEffects": false,
 	"scripts": {
-		"check": "tsc --noEmit"
+		"check": "tsc --noEmit",
+		"test": "bun test"
 	},
 	"exports": {
 		".": {
