@@ -10,7 +10,7 @@
  * import from them.
  *
  * **Home:** lives in `@polumeyv/utilities` (not `@polumeyv/lib`) so `@polumeyv/ui`, which must never import
- * `@polumeyv/lib`, can share these primitives too. `@polumeyv/lib/schemas/primitives` re-exports it for back-compat.
+ * `@polumeyv/lib`, can share these primitives too. Import from `@polumeyv/utilities/schema-primitives` directly.
  *
  * **What belongs here:** any value-shape validated more than once across the monorepo (an email, a uuid, a slug,
  * a phone), so its schema is defined exactly once. Schema-constructor helpers (`varchar(n)`) live here too — they
