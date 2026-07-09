@@ -1,10 +1,27 @@
 {
 	"name": "@polumeyv/utilities",
 	"version": "0.1.0",
-	"description": "Pure TypeScript utilities shared across every package — type predicates, display formatters, and Effect Schema primitives.",
-	"private": true,
+	"description": "Shared TypeScript utilities — type predicates, DOM guards, environment flags, display formatters, and Effect Schema primitives. Source-only; the Effect and @internationalized/date surfaces sit behind optional peers.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/polumeyv/utilities.git"
+	},
+	"keywords": [
+		"typescript",
+		"predicates",
+		"formatters",
+		"effect-schema"
+	],
 	"type": "module",
 	"sideEffects": false,
+	"files": [
+		"src",
+		"!src/**/*.test.ts"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
 	"scripts": {
 		"check": "tsc --noEmit",
 		"test": "bun test"
@@ -17,6 +34,10 @@
 		"./date": {
 			"types": "./src/date/index.ts",
 			"default": "./src/date/index.ts"
+		},
+		"./date/formatters": {
+			"types": "./src/date/formatters.ts",
+			"default": "./src/date/formatters.ts"
 		},
 		"./dom": {
 			"types": "./src/dom.ts",
@@ -46,7 +67,19 @@
 			"default": "./src/schema-primitives.ts"
 		}
 	},
-	"dependencies": {
+	"peerDependencies": {
+		"effect": "^4.0.0-beta.92",
+		"@internationalized/date": "^3.12.2"
+	},
+	"peerDependenciesMeta": {
+		"effect": {
+			"optional": true
+		},
+		"@internationalized/date": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
 		"effect": "catalog:infra",
 		"@internationalized/date": "catalog:ui"
 	}
