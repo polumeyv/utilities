@@ -16,6 +16,7 @@
  * a phone), so its schema is defined exactly once. Schema-constructor helpers (`varchar(n)`) live here too — they
  * exist solely to avoid re-spelling the same validation at every call site.
  */
+import { SchemaTransformation } from 'effect';
 import * as S from 'effect/Schema';
 
 /** UUID string. The base for every id column; `UserSub` brands the subset that references `users(sub)`. */
@@ -48,7 +49,19 @@ export type NonNegativeCents = typeof NonNegativeCents.Type;
 export const Bps = S.Number.pipe(S.brand('Bps'));
 export type Bps = typeof Bps.Type;
 
-export const Email = S.String.pipe(S.check(S.isPattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, { message: 'Please enter a valid email address' })));
+/**
+ * An email address, canonicalized to trimmed lowercase on decode — an address identifies ONE account, so its
+ * casing must never do. Every boundary that admits an email decodes through here (the sign-in and OTP form
+ * actions, Google's OIDC claims, `users` rows), so the `otp:{email}` Redis key, the `users.email` write, and
+ * the sign-in lookup can no longer disagree by case and mint a duplicate account for the same person.
+ *
+ * The DB is the other half of the invariant: `users.email` carries a `CHECK (email = lower(email))`, which makes
+ * its plain `UNIQUE` case-insensitive and lets every lookup compare `email = $1` straight off the unique index.
+ */
+export const Email = S.String.pipe(
+	S.decodeTo(S.String.check(S.isLowercased()), SchemaTransformation.trim().compose(SchemaTransformation.toLowerCase())),
+	S.check(S.isPattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, { message: 'Please enter a valid email address' })),
+);
 export type Email = typeof Email.Type;
 
 export const Phone = S.String.pipe(S.check(S.isPattern(/^\+[1-9]\d{1,14}$/, { message: 'Please enter a valid phone number' })));
